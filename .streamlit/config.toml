@@ -1,0 +1,21 @@
+[server]
+address = "localhost"   # only this computer can open the app (there is no login yet)
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#5EE0FF"
+backgroundColor = "#0B1020"
+secondaryBackgroundColor = "#131A2E"
+textColor = "#E6EDF3"
+borderColor = "#263152"
+showWidgetBorder = true
+baseRadius = "12px"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap"
+headingFont = "'Space Grotesk':https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
