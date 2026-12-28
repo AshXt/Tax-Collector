@@ -2,7 +2,10 @@
 
 import streamlit as st
 
-from app.database.connection import initialise_database
+from app.database.connection import connect, initialise_database
+from app.database.seed import seed
+from app.repositories import crud
+from app.services.tax import calculate_record
 from app.ui import views
 from app.ui.style import apply_style
 from app.ui.common import settings
@@ -12,6 +15,10 @@ apply_style()
 path = settings().database_path
 path.parent.mkdir(parents=True, exist_ok=True)
 initialise_database(path)
+with connect(path) as db:
+    if seed(db):  # True only when demo data was just added to an empty database
+        for record in crud.list_all(db, "tax_records"):
+            calculate_record(db, record["id"])
 
 st.sidebar.markdown("### Tax Collector")
 page = st.navigation([
